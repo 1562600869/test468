@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Audio Step Sequencer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top-bar">
+      <h1>🎵 Step Sequencer</h1>
+      <div class="controls">
+        <div class="control-group">
+          <label for="bpm">BPM: <span id="bpm-value">120</span></label>
+          <input type="range" id="bpm" min="50" max="200" value="120">
+        </div>
+        <button id="play-btn" class="btn btn-primary">▶ 播放</button>
+        <button id="stop-btn" class="btn">■ 停止</button>
+        <button id="clear-btn" class="btn">清空</button>
+      </div>
+      <div class="preset-controls">
+        <div class="control-group">
+          <label for="preset-select">预设</label>
+          <select id="preset-select"></select>
+        </div>
+        <button id="save-btn" class="btn">💾 保存</button>
+        <button id="load-btn" class="btn">📂 加载</button>
+        <button id="delete-btn" class="btn btn-danger">🗑️ 删除</button>
+      </div>
+    </header>
+
+    <main class="sequencer">
+      <div class="tracks-header">
+        <div class="track-controls-header">
+          <span class="header-label">音色</span>
+          <span class="header-label">音量</span>
+          <span class="header-label">音高</span>
+        </div>
+        <div class="steps-header" id="steps-header"></div>
+      </div>
+      <div class="tracks" id="tracks"></div>
+    </main>
+
+    <footer class="bottom-bar">
+      <span id="status">就绪 - 点击播放开始</span>
+    </footer>
+  </div>
+
+  <div id="save-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>保存预设</h3>
+      <input type="text" id="preset-name" placeholder="输入预设名称">
+      <div class="modal-buttons">
+        <button id="save-confirm" class="btn btn-primary">确定</button>
+        <button id="save-cancel" class="btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
